@@ -109,7 +109,8 @@ const samples = [
         $type: `${N}.asset.item`, name: 'weather', description: { short: 'Weather' }, kind: 'program', themes: [],
         versions: [
             { form: 'program', file: file('application/wasm'), blob: { ...blob, mimeType: 'application/wasm' } },
-            { form: 'source', file: file('text/plain'), blob: { ...blob, mimeType: 'text/plain' } },
+            { form: 'source', name: 'weather.ts', file: file('text/plain'), blob: { ...blob, mimeType: 'text/plain' } },
+            { form: 'source', name: 'json.ts', file: file('text/plain'), blob: { ...blob, mimeType: 'text/plain' } },
         ],
         rating: 'general', licence: { id: 'MIT' },
         permissions: { use: 'anyone', copy: 'anyone', restyle: 'nobody', remix: 'anyone' }, credit: { author: 'x' },

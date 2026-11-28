@@ -131,6 +131,12 @@
           ],
           "maxLength": 32
         },
+        "name": {
+          "type": "string",
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "description": "The file's name, for a version that is one of several files, such as a program's source: a plain file name, unique among the record's versions."
+        },
         "file": {
           "type": "ref",
           "ref": "nexus.cyberspace.defs#fileRef"
