@@ -1,0 +1,281 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.asset.item",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "An asset: a piece of art, a model, a program. The record key is the SHA-256 of its first version's file.",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "versions",
+          "rating",
+          "licence",
+          "permissions",
+          "createdAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxGraphemes": 80,
+            "maxLength": 800
+          },
+          "description": {
+            "type": "ref",
+            "ref": "#description"
+          },
+          "kind": {
+            "type": "string",
+            "knownValues": [
+              "avatar",
+              "emblem",
+              "object",
+              "environment",
+              "art",
+              "theme",
+              "style",
+              "program"
+            ],
+            "maxLength": 32
+          },
+          "themes": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "string",
+              "maxGraphemes": 32,
+              "maxLength": 320
+            }
+          },
+          "versions": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 8,
+            "items": {
+              "type": "ref",
+              "ref": "#version"
+            },
+            "description": "The forms of the asset, the main one first."
+          },
+          "rating": {
+            "type": "string",
+            "knownValues": [
+              "general",
+              "mature",
+              "adult"
+            ],
+            "maxLength": 16,
+            "description": "The content rating. A reader treats a word it doesn't know as the strictest rating it knows."
+          },
+          "licence": {
+            "type": "ref",
+            "ref": "nexus.cyberspace.defs#licence"
+          },
+          "permissions": {
+            "type": "ref",
+            "ref": "#permissions"
+          },
+          "credit": {
+            "type": "ref",
+            "ref": "nexus.cyberspace.defs#credit"
+          },
+          "manifest": {
+            "type": "ref",
+            "ref": "#manifest"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "description": {
+      "type": "object",
+      "required": [
+        "short"
+      ],
+      "properties": {
+        "short": {
+          "type": "string",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "long": {
+          "type": "string",
+          "maxGraphemes": 2000,
+          "maxLength": 20000
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": [
+        "form",
+        "file",
+        "blob"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "knownValues": [
+            "ansi",
+            "image",
+            "text",
+            "model",
+            "program",
+            "source"
+          ],
+          "maxLength": 32
+        },
+        "file": {
+          "type": "ref",
+          "ref": "nexus.cyberspace.defs#fileRef"
+        },
+        "blob": {
+          "type": "blob"
+        },
+        "made": {
+          "type": "string",
+          "knownValues": [
+            "hand",
+            "derived"
+          ],
+          "maxLength": 32
+        },
+        "class": {
+          "type": "string",
+          "knownValues": [
+            "light",
+            "standard",
+            "full"
+          ],
+          "maxLength": 32,
+          "description": "A model's class: how much a hub must allow to show it."
+        },
+        "size": {
+          "type": "ref",
+          "ref": "#pixelSize"
+        },
+        "tool": {
+          "type": "string",
+          "maxGraphemes": 100,
+          "maxLength": 1000
+        }
+      }
+    },
+    "pixelSize": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "description": "What others may do with the asset, beyond its licence.",
+      "properties": {
+        "use": {
+          "type": "string",
+          "knownValues": [
+            "anyone",
+            "nobody"
+          ],
+          "maxLength": 32
+        },
+        "copy": {
+          "type": "string",
+          "knownValues": [
+            "anyone",
+            "nobody"
+          ],
+          "maxLength": 32
+        },
+        "restyle": {
+          "type": "string",
+          "knownValues": [
+            "anyone",
+            "nobody"
+          ],
+          "maxLength": 32
+        },
+        "remix": {
+          "type": "string",
+          "knownValues": [
+            "anyone",
+            "nobody"
+          ],
+          "maxLength": 32
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "fetch",
+        "values"
+      ],
+      "description": "A program's manifest: what it may reach and what it produces.",
+      "properties": {
+        "fetch": {
+          "type": "array",
+          "maxLength": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 253
+          },
+          "description": "The host names it may fetch from."
+        },
+        "values": {
+          "type": "string",
+          "knownValues": [
+            "weather"
+          ],
+          "maxLength": 32,
+          "description": "The shared value type it sets."
+        },
+        "credit": {
+          "type": "array",
+          "maxLength": 3,
+          "items": {
+            "type": "ref",
+            "ref": "#creditLink"
+          },
+          "description": "Credit shown with what it makes, such as its data source."
+        }
+      }
+    },
+    "creditLink": {
+      "type": "object",
+      "required": [
+        "text",
+        "url"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxGraphemes": 80,
+          "maxLength": 800
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512
+        }
+      }
+    }
+  }
+}

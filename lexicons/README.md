@@ -1,0 +1,64 @@
+# Cyberspace Lexicons
+
+The schemas of the records the Cyberspace Framework publishes on AT Protocol,
+and the permission sets boards and hubs ask for. They are dedicated to the
+public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+(SPDX: `CC0-1.0`), so anyone may write software that reads or writes them.
+
+**Status: drafts.** None is published yet. They are published to the
+project account at the switch to the final names
+([record_names.md](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/record_names.md)
+§4, stage 3). Until then the hub and the boards publish under
+`nexus.cyberspace.dev.*`.
+
+| Lexicon | What it is | Published by |
+|---|---|---|
+| `nexus.cyberspace.leaf.listing` | A BBS's listing (record key `self`) | the BBS |
+| `nexus.cyberspace.leaf.status` | Its status as its sysop declares it (`self`) | the BBS |
+| `nexus.cyberspace.hub.observedStatus` | Whether a hub sees a BBS connected (key: the BBS's DID) | a hub |
+| `nexus.cyberspace.asset.item` | An asset: art, a model, a program (key: the SHA-256 of its first file) | a BBS |
+| `nexus.cyberspace.asset.catalogue` | An account's assets, in order (`self`) | a BBS |
+| `nexus.cyberspace.world.object` | A live object (key: its name) | a BBS |
+| `nexus.cyberspace.defs` | Definitions the others share | |
+| `nexus.cyberspace.authBoard` | The permission set a BBS's account asks for | |
+| `nexus.cyberspace.authHub` | The permission set a hub's account asks for | |
+
+## Rules for changing them
+
+Once published, a Lexicon can only grow
+([Lexicon spec](https://atproto.com/specs/lexicon)):
+
+- New fields must be optional.
+- Fields can't be removed, renamed, made required or change type.
+- Limits (`maxLength`, `maxGraphemes`, `minimum`, …) can't be added,
+  removed or changed.
+- Anything else needs a new name.
+
+So a schema holds only what is built and used. Fields the specs plan but
+nothing writes yet are left out, to be added as optional fields when they
+are built. Lists of words use `knownValues`, so new words can be added; a
+reader treats a word it doesn't know sensibly (an unknown rating as the
+strictest it knows).
+
+Limits count graphemes (`maxGraphemes`, what a person sees as one
+character), with `maxLength` in bytes at ten times that, as Bluesky's own
+schemas do. The hub and the fork count code points, which is never more
+than graphemes, so text they cut to fit always fits.
+
+A permission set can gain record types after it is published: boards and
+hubs pick them up within a day, without connecting again. Record types are
+only added to a set while they're in use, never taken out.
+
+## Checking them
+
+```
+cd tools
+npm install
+npm run check
+```
+
+This loads every schema with AT Protocol's own library
+(`@atproto/lexicon`), then checks sample records shaped like what the board
+software and the hub write, and some that must be refused. Run it after
+any change. It's a development tool only: the hub and the board software
+don't depend on it.

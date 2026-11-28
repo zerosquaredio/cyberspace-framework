@@ -1,0 +1,11 @@
+{
+  "name": "cyberspace-lexicons-check",
+  "private": true,
+  "description": "Checks the Cyberspace Lexicons with AT Protocol's own library, and sample records against them",
+  "scripts": {
+    "check": "node check.js"
+  },
+  "devDependencies": {
+    "@atproto/lexicon": "0.7.22"
+  }
+}

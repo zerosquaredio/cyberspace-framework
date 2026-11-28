@@ -1,0 +1,76 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.defs",
+  "description": "Definitions shared by the Cyberspace Framework records.",
+  "defs": {
+    "fileRef": {
+      "type": "object",
+      "description": "A file named by its contents: its SHA-256, size and media type.",
+      "required": [
+        "sha256",
+        "size",
+        "mediaType"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "description": "The SHA-256 of the file, in lowercase hex."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "In bytes."
+        },
+        "mediaType": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "An SPDX licence identifier, or 'custom'."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512
+        },
+        "text": {
+          "type": "string",
+          "maxGraphemes": 500,
+          "maxLength": 5000
+        }
+      }
+    },
+    "credit": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string",
+          "maxGraphemes": 80,
+          "maxLength": 800
+        },
+        "group": {
+          "type": "string",
+          "maxGraphemes": 80,
+          "maxLength": 800
+        },
+        "note": {
+          "type": "string",
+          "maxGraphemes": 200,
+          "maxLength": 2000
+        }
+      }
+    }
+  }
+}

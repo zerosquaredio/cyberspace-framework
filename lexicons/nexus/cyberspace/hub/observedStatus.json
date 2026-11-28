@@ -1,0 +1,32 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.hub.observedStatus",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Whether a hub sees a BBS connected, published by the hub's account. The record key is the BBS's DID.",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "connected",
+          "since"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "did"
+          },
+          "connected": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

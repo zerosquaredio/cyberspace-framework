@@ -1,0 +1,20 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.authHub",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Publish as a Cyberspace hub",
+      "detail": "Write what this hub observes about the BBSes it lists, such as whether each is connected.",
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "nexus.cyberspace.hub.observedStatus"
+          ]
+        }
+      ]
+    }
+  }
+}

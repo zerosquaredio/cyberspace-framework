@@ -1,0 +1,88 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.world.object",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "A live object: a program, the input it runs on, and how often.",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "program",
+          "interval",
+          "look",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxGraphemes": 60,
+            "maxLength": 600
+          },
+          "program": {
+            "type": "ref",
+            "ref": "#programRef"
+          },
+          "input": {
+            "type": "unknown",
+            "description": "The program's input, an object of at most 1024 bytes as JSON."
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 86400,
+            "description": "Seconds between runs. A hub may run it less often."
+          },
+          "look": {
+            "type": "ref",
+            "ref": "#look"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "programRef": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "uri"
+      ],
+      "description": "The program, named by the SHA-256 of its module, and the asset record that publishes it.",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        }
+      }
+    },
+    "look": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "knownValues": [
+            "badge"
+          ],
+          "maxLength": 32
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.leaf.listing",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "description": "A BBS's listing: what it is and how to reach it.",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "endpoints",
+          "admission",
+          "rating",
+          "createdAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxGraphemes": 80,
+            "maxLength": 800
+          },
+          "description": {
+            "type": "string",
+            "maxGraphemes": 500,
+            "maxLength": 5000
+          },
+          "endpoints": {
+            "type": "array",
+            "maxLength": 16,
+            "items": {
+              "type": "ref",
+              "ref": "#endpoint"
+            }
+          },
+          "admission": {
+            "type": "ref",
+            "ref": "#admission"
+          },
+          "tags": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "string",
+              "maxGraphemes": 32,
+              "maxLength": 320
+            }
+          },
+          "rules": {
+            "type": "string",
+            "maxGraphemes": 2000,
+            "maxLength": 20000
+          },
+          "hours": {
+            "type": "ref",
+            "ref": "#hours"
+          },
+          "sysop": {
+            "type": "string",
+            "format": "did"
+          },
+          "rating": {
+            "type": "string",
+            "knownValues": [
+              "general",
+              "mature",
+              "adult"
+            ],
+            "maxLength": 16,
+            "description": "The content rating. A reader treats a word it doesn't know as the strictest rating it knows."
+          },
+          "labels": {
+            "type": "union",
+            "refs": [
+              "com.atproto.label.defs#selfLabels"
+            ],
+            "description": "Self-labels matching the rating, for AT apps and moderation services."
+          },
+          "splash": {
+            "type": "ref",
+            "ref": "nexus.cyberspace.defs#fileRef",
+            "description": "The board's splash screen (ANSI), when its sysop lets hubs show it."
+          },
+          "emblem": {
+            "type": "ref",
+            "ref": "nexus.cyberspace.defs#fileRef"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "uri"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "knownValues": [
+            "web",
+            "ssh",
+            "telnet",
+            "wss"
+          ],
+          "maxLength": 16
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 300
+        }
+      }
+    },
+    "admission": {
+      "type": "object",
+      "required": [
+        "policy"
+      ],
+      "properties": {
+        "policy": {
+          "type": "array",
+          "maxLength": 8,
+          "items": {
+            "type": "string",
+            "knownValues": [
+              "open",
+              "invite",
+              "invite-code",
+              "sysop-approval"
+            ],
+            "maxLength": 32
+          },
+          "description": "How a newcomer is let in, the first that applies first."
+        },
+        "howToJoin": {
+          "type": "string",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        }
+      }
+    },
+    "hours": {
+      "type": "object",
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "An IANA time zone name."
+        },
+        "weekly": {
+          "type": "array",
+          "maxLength": 14,
+          "items": {
+            "type": "ref",
+            "ref": "#weeklyHours"
+          }
+        },
+        "note": {
+          "type": "string",
+          "maxGraphemes": 200,
+          "maxLength": 2000
+        }
+      }
+    },
+    "weeklyHours": {
+      "type": "object",
+      "required": [
+        "days",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "days": {
+          "type": "array",
+          "maxLength": 7,
+          "items": {
+            "type": "string",
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ]
+          }
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 5,
+          "description": "HH:MM, 24-hour."
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 5,
+          "description": "HH:MM, 24-hour."
+        }
+      }
+    }
+  }
+}
