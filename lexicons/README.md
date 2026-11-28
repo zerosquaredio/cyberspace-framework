@@ -62,3 +62,24 @@ This loads every schema with AT Protocol's own library
 software and the hub write, and some that must be refused. Run it after
 any change. It's a development tool only: the hub and the board software
 don't depend on it.
+
+## Publishing them
+
+```
+cd tools
+npm install
+node publish.js --check <lexicon.json> ...   # the checks only
+node publish.js <lexicon.json> ...
+```
+
+It checks each file is a valid Lexicon and that its DNS record
+(`_lexicon.<its group, reversed>`, such as `_lexicon.leaf.cyberspace.nexus`)
+names the project account, `did:plc:pt2ljmqqyqktirjw5d74vikk`. Then it asks
+for the account's handle and an **app password** (made in the Bluesky app
+under Settings → Privacy and security → App passwords; delete it after),
+checks the handle is the project account, and writes each Lexicon as a
+`com.atproto.lexicon.schema` record keyed by its name. Publishing a
+Lexicon again replaces it, which is how a permission set grows.
+
+`trial/` holds the permission set for the trial of permission sets
+(record_names.md, stage 0), under the development names.
