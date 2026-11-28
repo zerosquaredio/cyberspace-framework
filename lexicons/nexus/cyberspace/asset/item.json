@@ -261,6 +261,10 @@
             "ref": "#creditLink"
           },
           "description": "Credit shown with what it makes, such as its data source."
+        },
+        "build": {
+          "type": "ref",
+          "ref": "#build"
         }
       }
     },
@@ -280,6 +284,36 @@
           "type": "string",
           "format": "uri",
           "maxLength": 512
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "compiler",
+        "entry"
+      ],
+      "description": "How a program is built from its source, so a hub can build it and check it gives the published module.",
+      "properties": {
+        "compiler": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The compiler, by its name and exact version, such as assemblyscript@0.28.20."
+        },
+        "entry": {
+          "type": "string",
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "description": "The name of the source file the build starts from."
+        },
+        "options": {
+          "type": "array",
+          "maxLength": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": "The compiler's options, word by word. Hubs take only the options they know for that compiler."
         }
       }
     }

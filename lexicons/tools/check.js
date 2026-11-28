@@ -114,7 +114,7 @@ const samples = [
         ],
         rating: 'general', licence: { id: 'MIT' },
         permissions: { use: 'anyone', copy: 'anyone', restyle: 'nobody', remix: 'anyone' }, credit: { author: 'x' },
-        manifest: { fetch: ['api.open-meteo.com', 'geocoding-api.open-meteo.com'], values: 'weather', credit: [{ text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' }] },
+        manifest: { fetch: ['api.open-meteo.com', 'geocoding-api.open-meteo.com'], values: 'weather', build: { compiler: 'assemblyscript@0.28.20', entry: 'weather.ts', options: ['-O3', '--runtime', 'stub'] }, credit: [{ text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' }] },
         createdAt: now,
     }],
     [`${N}.asset.catalogue`, 'today', { $type: `${N}.asset.catalogue`, name: "Test BBS's art", items: [{ uri: `at://${did}/${N}.asset.item/${sha}`, cid }], createdAt: now }],
