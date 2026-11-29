@@ -252,7 +252,8 @@
             "counter",
             "status",
             "gauge",
-            "price"
+            "price",
+            "chess"
           ],
           "maxLength": 32,
           "description": "The shared value type it sets: its values at the top level."
@@ -267,7 +268,8 @@
               "counter",
               "status",
               "gauge",
-              "price"
+              "price",
+              "chess"
             ],
             "maxLength": 32
           },
