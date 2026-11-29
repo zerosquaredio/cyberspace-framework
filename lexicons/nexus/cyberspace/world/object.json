@@ -77,9 +77,11 @@
         "kind": {
           "type": "string",
           "knownValues": [
-            "badge"
+            "badge",
+            "grid"
           ],
-          "maxLength": 32
+          "maxLength": 32,
+          "description": "How views draw it: a badge, or a grid, a board drawn from its values, for a type that has one (chess, its board as FEN). A view draws a badge for a kind it doesn't know."
         }
       }
     }
