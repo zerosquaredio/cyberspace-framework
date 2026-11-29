@@ -248,10 +248,30 @@
         "values": {
           "type": "string",
           "knownValues": [
-            "weather"
+            "weather",
+            "counter",
+            "status",
+            "gauge",
+            "price"
           ],
           "maxLength": 32,
-          "description": "The shared value type it sets."
+          "description": "The shared value type it sets: its values at the top level."
+        },
+        "moreValues": {
+          "type": "array",
+          "maxLength": 3,
+          "items": {
+            "type": "string",
+            "knownValues": [
+              "weather",
+              "counter",
+              "status",
+              "gauge",
+              "price"
+            ],
+            "maxLength": 32
+          },
+          "description": "Other shared value types it sets, each type's values under its type's name. None repeated, nor the same as values."
         },
         "credit": {
           "type": "array",
