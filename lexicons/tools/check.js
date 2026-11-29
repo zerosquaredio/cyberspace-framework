@@ -117,6 +117,25 @@ const samples = [
         manifest: { fetch: ['api.open-meteo.com', 'geocoding-api.open-meteo.com'], values: 'weather', build: { compiler: 'assemblyscript@0.28.20', entry: 'weather.ts', options: ['-O3', '--runtime', 'stub'] }, credit: [{ text: 'Weather data by Open-Meteo.com', url: 'https://open-meteo.com/' }] },
         createdAt: now,
     }],
+    [`${N}.asset.item`, 'program with actions', {
+        $type: `${N}.asset.item`, name: 'counter', description: { short: 'A counter people add to' }, kind: 'program', themes: [],
+        versions: [
+            { form: 'program', file: file('application/wasm'), blob: { ...blob, mimeType: 'application/wasm' } },
+            { form: 'source', name: 'counter.ts', file: file('text/plain'), blob: { ...blob, mimeType: 'text/plain' } },
+        ],
+        rating: 'general', licence: { id: 'BSD-2-Clause' },
+        permissions: { use: 'anyone', copy: 'anyone', restyle: 'nobody', remix: 'anyone' }, credit: { author: 'x' },
+        manifest: { fetch: [], values: 'counter', actions: [
+            { name: 'add', label: 'Add one', who: 'near', args: { amount: { kind: 'number', min: -100, max: 100 } } },
+            { name: 'reset', label: 'Reset', who: 'near', confirm: 'Back to 0?' },
+        ] },
+        createdAt: now,
+    }],
+    [`${N}.world.object`, 'no interval (runs on actions)', {
+        $type: `${N}.world.object`, title: 'Visitors',
+        program: { sha256: sha, uri: `at://${did}/${N}.asset.item/${sha}` },
+        input: { label: 'Visitors' }, look: { kind: 'badge' }, createdAt: now,
+    }],
     [`${N}.asset.catalogue`, 'today', { $type: `${N}.asset.catalogue`, name: "Test BBS's art", items: [{ uri: `at://${did}/${N}.asset.item/${sha}`, cid }], createdAt: now }],
     [`${N}.world.object`, 'new look', {
         $type: `${N}.world.object`, title: 'Weather in Berlin',
@@ -130,6 +149,7 @@ const bad = [
     [`${N}.world.object`, 'interval 30', { ...samples[7][2], interval: 30 }],
     [`${N}.leaf.listing`, 'name 81 graphemes', { ...samples[0][2], name: 'x'.repeat(81) }],
     [`${N}.asset.item`, 'no versions', { ...samples[3][2], versions: [] }],
+    [`${N}.asset.item`, 'action with no who', { ...samples[6][2], manifest: { fetch: [], values: 'counter', actions: [{ name: 'add' }] } }],
 ];
 for (const [id, what, rec] of samples) {
     try {

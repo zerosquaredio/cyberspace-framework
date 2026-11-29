@@ -273,6 +273,15 @@
           },
           "description": "Other shared value types it sets, each type's values under its type's name. None repeated, nor the same as values."
         },
+        "actions": {
+          "type": "array",
+          "maxLength": 16,
+          "items": {
+            "type": "ref",
+            "ref": "#action"
+          },
+          "description": "What people may do with its objects: each action a name, a label, arguments, and who may. The hub checks who may and the arguments before the program runs, and the program decides what follows."
+        },
         "credit": {
           "type": "array",
           "maxLength": 3,
@@ -285,6 +294,48 @@
         "build": {
           "type": "ref",
           "ref": "#build"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "name",
+        "who"
+      ],
+      "description": "An action people may use on a program's objects.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Lower case letters, digits and hyphens, starting with a letter; unique among its actions."
+        },
+        "label": {
+          "type": "string",
+          "maxGraphemes": 40,
+          "maxLength": 400,
+          "description": "What its button says."
+        },
+        "args": {
+          "type": "unknown",
+          "description": "At most 8 arguments, by name (letters and digits): each { kind: 'number', min, max } (whole numbers), { kind: 'text', maxLength } (at most 200), { kind: 'choice', of: [words] } (at most 16), or { kind: 'boolean' }. Each is optional to send."
+        },
+        "who": {
+          "type": "string",
+          "knownValues": [
+            "anyone",
+            "here",
+            "near",
+            "owner"
+          ],
+          "maxLength": 16,
+          "description": "Who may use it: anyone in the world, anyone in the object's place, anyone near it, or its owner (who always may)."
+        },
+        "confirm": {
+          "type": "string",
+          "maxGraphemes": 80,
+          "maxLength": 800,
+          "description": "A question a view asks before using it."
         }
       }
     },
