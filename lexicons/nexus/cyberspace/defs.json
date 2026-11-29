@@ -16,7 +16,7 @@
           "type": "string",
           "minLength": 64,
           "maxLength": 64,
-          "description": "The SHA-256 of the file, in lowercase hex."
+          "description": "The SHA-256 of the file, in lowercase hex. For a file also held as a blob, it is the digest in the blob's CID (raw codec, SHA-256)."
         },
         "size": {
           "type": "integer",
