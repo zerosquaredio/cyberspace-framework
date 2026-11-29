@@ -338,6 +338,12 @@
           "maxGraphemes": 80,
           "maxLength": 800,
           "description": "A question a view asks before using it."
+        },
+        "say": {
+          "type": "string",
+          "maxGraphemes": 120,
+          "maxLength": 1200,
+          "description": "A line said in the object's place once it is done, naming only {by} (who did it), {object} (its title) and the action's own arguments: \"{by} moves {move}\"."
         }
       }
     },
