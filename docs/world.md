@@ -622,5 +622,9 @@ Most of the early work needs no 3D:
   through an adapter, or whether 3D views are our own (three.js and WebXR)
   with Overte as one client among them.
 - Whether PDSes accept ANSI files' media type as blobs.
-- How a text caller's position is chosen, and how they move within a
-  place.
+- ~~How a text caller's position is chosen, and how they move within a
+  place.~~ Decided (2026-11-29): someone arriving stands by the exit they
+  came in by, and anyone moves within a place by naming what to stand
+  near (`approach Ana`), the same from text, voice or a map; moderators
+  and a place's owner can move people, who are told. See the hub's
+  build_places.md.
