@@ -6,7 +6,7 @@
     "main": {
       "type": "permission-set",
       "title": "Publish this BBS to Cyberspace hubs (trial)",
-      "detail": "Write this BBS's listing, status, art, models and rooms, which Cyberspace hubs read to list and show it. A trial of the development record names.",
+      "detail": "Write this BBS's listing, status, art, models, rooms and live objects, which Cyberspace hubs read to list and show it. A trial of the development record names.",
       "permissions": [
         {
           "type": "permission",
@@ -16,7 +16,8 @@
             "nexus.cyberspace.dev.leaf.status",
             "nexus.cyberspace.dev.asset.item",
             "nexus.cyberspace.dev.asset.catalogue",
-            "nexus.cyberspace.dev.world.place"
+            "nexus.cyberspace.dev.world.place",
+            "nexus.cyberspace.dev.object"
           ]
         }
       ]
