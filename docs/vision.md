@@ -1,7 +1,7 @@
 # Cyberspace Framework: Vision
 
 Status: Vision (draft)
-Last updated: 2026-11-25
+Last updated: 2026-12-05
 
 This is the long-range picture that the child projects build toward. It
 records direction and decisions, not a schedule: features become plans in
@@ -1254,6 +1254,29 @@ Suggested order, mostly without 3D:
    answer the WebAssembly question.
 6. Last: cached restyling, peer media sharing, trust groups and the
    companion program.
+
+### 8.9 Decks and terminals
+
+A person's resource node (the small companion program of §8.8, on their
+own machine) is, in the space, their **cyberdeck**: their own way in to
+information that lives outside the shared world (their files, accounts,
+feeds and cameras), and the device they read the world's places and
+objects with, and send to them from. It goes with them, and what it shows
+them is on its own screen. A headed leaf can have a node too, its
+**terminal** or port, fixed in its places and open to its members and
+whoever else it lets in.
+
+People share by their decks meeting: browsing what another deck or a
+terminal is open to them, or being offered a file that waits until they
+take or refuse it. It all passes through the hub, under its limits,
+blocks and reports, and every node refuses what no rule of its owner's
+allows, with blocks first.
+
+Deck and terminal are the look the space's default cyberpunk style gives
+them; a space of another style makes them whatever suits it (§7.3).
+Details are in the
+[resource node spec](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/resource_node.md)
+§1.2, §4 and §5.5.
 
 ## 9. Games
 
