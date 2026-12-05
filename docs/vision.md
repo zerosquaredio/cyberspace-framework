@@ -1274,6 +1274,14 @@ allows, with blocks first.
 
 Deck and terminal are the look the space's default cyberpunk style gives
 them; a space of another style makes them whatever suits it (§7.3).
+Their owners can make them their own: a model of their choosing, an
+interface programmed as any object's is (§8.8), and challenges, hacking
+as a game, puzzles a visitor solves to open a folder. Two rules keep that
+safe. The prompts that matter (taking an offered file, permissions,
+signing in) are always drawn by the hub, never by a custom interface. And
+a challenge is checked by the node, not in the visitor's browser, and
+only opens what its owner put behind it: it is a game on top of the
+rules, never the security itself, and never real access to any system.
 Details are in the
 [resource node spec](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/resource_node.md)
 §1.2, §4 and §5.5.
