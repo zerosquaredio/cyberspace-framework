@@ -701,6 +701,37 @@ can offer its own as the default. A simple 2D map on the hub's web page
 could be the first one, once leaves publish listings and the hub
 publishes observed status.
 
+**The netmap: a base view of the links themselves** (2026-12-05). One
+view every hub offers: simple or see-through models, and the links
+between things drawn as animated lines of data. A person to the system
+they're in (a player jacked in at a MUD's entrance); a deck (§8.9) to its
+owner and to the frame its feed shows; an object to the program that runs
+it and to where that program runs (the hub, a node, a board); an event
+travelling from an object to those watching it; tunnels, peering and
+federation as above. It is:
+- **the debug view** for builders: why an object isn't updating, which
+  node drives it, which link is down;
+- **the lightest view,** for a weak device or a phone, and one that reads
+  well to a screen reader, being made of relationships rather than
+  looks;
+- **the most cyberpunk picture of the place.**
+
+Most of what it draws the hub already sends (the live model's presence
+and standing, compute's placement, the map's tunnels and nodes); it is
+another way of drawing it.
+
+**What it shows: as much as possible, with opt-outs.** The owner's
+direction: show everything that isn't clearly sensitive, and let people
+opt out, rather than show only what they opt in to. Systems, objects,
+programs, where they run, tunnels, events in public places and aggregate
+traffic are shown by default. What is clearly sensitive stays as the rest
+of this vision has it: a person's own activity follows their presence
+setting (§8); what a deck reaches privately (its owner's accounts,
+folders and feeds) is drawn for its owner alone; a transfer between two
+decks is seen by the two of them unless both choose otherwise; and a
+busy link shows how busy, never what passes. Where the line falls
+between the two is for later.
+
 ### 8.3 Views and the live model
 
 Once there is a space (anyone present, in 3D or not), the hub serves a
