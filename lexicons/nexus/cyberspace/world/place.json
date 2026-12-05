@@ -1,0 +1,175 @@
+{
+  "lexicon": 1,
+  "id": "nexus.cyberspace.world.place",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "A board's room, which a hub may host as a place of its own. The record key is the room's id: lower case letters, digits and hyphens, at most 24, starting and ending with a letter or digit.",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxGraphemes": 80,
+            "maxLength": 800
+          },
+          "description": {
+            "type": "string",
+            "maxGraphemes": 1000,
+            "maxLength": 10000
+          },
+          "size": {
+            "type": "array",
+            "minLength": 2,
+            "maxLength": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 400,
+              "maximum": 50000
+            },
+            "description": "[across, deep] in whole centimetres: 4 to 500 metres each."
+          },
+          "exits": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "ref",
+              "ref": "#exit"
+            }
+          },
+          "spots": {
+            "type": "array",
+            "maxLength": 16,
+            "items": {
+              "type": "ref",
+              "ref": "#spot"
+            },
+            "description": "Where its ways out stand; a view places the rest itself."
+          },
+          "door": {
+            "type": "ref",
+            "ref": "#door"
+          },
+          "enter": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "string",
+              "maxLength": 600
+            },
+            "description": "Sets of people, as the hub reads them: a DID, board:NAME, group:NAME or list:AT-URI (a list of the record's own account), with ?days conditions."
+          },
+          "portals": {
+            "type": "array",
+            "maxLength": 5,
+            "items": {
+              "type": "ref",
+              "ref": "#portal"
+            },
+            "description": "Ways into the board's text worlds: going through one opens the board's terminal there."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "exit": {
+      "type": "object",
+      "required": [
+        "name",
+        "to"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Lower case, unique among its exits, and not \"out\", the way every room has back to the board's door."
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Another of the account's rooms, by its record key."
+        }
+      }
+    },
+    "spot": {
+      "type": "object",
+      "required": [
+        "spot",
+        "at"
+      ],
+      "properties": {
+        "spot": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "exit:NAME for one of its exits, exit:out for the way out, or portal:NAME for one of its portals; each once."
+        },
+        "at": {
+          "type": "array",
+          "minLength": 2,
+          "maxLength": 2,
+          "items": {
+            "type": "integer",
+            "minimum": -50000,
+            "maximum": 50000
+          },
+          "description": "[across, deep] in whole centimetres from the room's middle."
+        }
+      }
+    },
+    "door": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "description": "This room is the way in from the hub; one of the account's rooms has it.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "What the way in is called, lower case."
+        }
+      }
+    },
+    "portal": {
+      "type": "object",
+      "required": [
+        "name",
+        "title"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Lower case letters, digits, spaces and hyphens, starting with a letter or digit; unique among its portals."
+        },
+        "title": {
+          "type": "string",
+          "maxGraphemes": 60,
+          "maxLength": 600
+        },
+        "description": {
+          "type": "string",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "outsiders": {
+          "type": "string",
+          "knownValues": [
+            "join",
+            "refuse"
+          ],
+          "maxLength": 16,
+          "description": "Whether someone who isn't a member of the board may go through and join it there, or is refused. Refused if not given."
+        }
+      }
+    }
+  }
+}

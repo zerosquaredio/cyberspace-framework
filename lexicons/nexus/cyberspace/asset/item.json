@@ -37,7 +37,8 @@
               "art",
               "theme",
               "style",
-              "program"
+              "program",
+              "type"
             ],
             "maxLength": 32
           },
@@ -86,6 +87,10 @@
             "type": "ref",
             "ref": "#manifest"
           },
+          "basedOn": {
+            "type": "ref",
+            "ref": "#basedOn"
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"
@@ -111,6 +116,24 @@
         }
       }
     },
+    "basedOn": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "description": "For a board's value type (kind type): the asset version it follows, by its record, with its CID when that record is in the same account.",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "maxLength": 600
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        }
+      }
+    },
     "version": {
       "type": "object",
       "required": [
@@ -124,10 +147,10 @@
           "knownValues": [
             "ansi",
             "image",
-            "text",
             "model",
             "program",
-            "source"
+            "source",
+            "type"
           ],
           "maxLength": 32
         },
@@ -147,8 +170,7 @@
         "made": {
           "type": "string",
           "knownValues": [
-            "hand",
-            "derived"
+            "hand"
           ],
           "maxLength": 32
         },
@@ -161,32 +183,6 @@
           ],
           "maxLength": 32,
           "description": "A model's class: how much a hub must allow to show it."
-        },
-        "size": {
-          "type": "ref",
-          "ref": "#pixelSize"
-        },
-        "tool": {
-          "type": "string",
-          "maxGraphemes": 100,
-          "maxLength": 1000
-        }
-      }
-    },
-    "pixelSize": {
-      "type": "object",
-      "required": [
-        "width",
-        "height"
-      ],
-      "properties": {
-        "width": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "height": {
-          "type": "integer",
-          "minimum": 1
         }
       }
     },
@@ -255,8 +251,8 @@
             "price",
             "chess"
           ],
-          "maxLength": 32,
-          "description": "The shared value type it sets: its values at the top level."
+          "maxLength": 640,
+          "description": "The value type it sets, its values at the top level: a shared value type by name, or a board's own type by the AT-URI of its asset record (at://DID/nexus.cyberspace.asset.item/SHA256)."
         },
         "moreValues": {
           "type": "array",
@@ -271,9 +267,9 @@
               "price",
               "chess"
             ],
-            "maxLength": 32
+            "maxLength": 640
           },
-          "description": "Other shared value types it sets, each type's values under its type's name. None repeated, nor the same as values."
+          "description": "Other value types it sets, each type's values under its type's name: a shared value type by name, or a board's own type by the AT-URI of its asset record (at://DID/nexus.cyberspace.asset.item/SHA256). None repeated, nor the same as values."
         },
         "actions": {
           "type": "array",
@@ -390,7 +386,8 @@
           "maxLength": 32,
           "items": {
             "type": "string",
-            "maxLength": 200
+            "maxLength": 2000,
+            "maxGraphemes": 200
           },
           "description": "The compiler's options, word by word. Hubs take only the options they know for that compiler."
         }

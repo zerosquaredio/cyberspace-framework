@@ -38,6 +38,19 @@
             "type": "ref",
             "ref": "#look"
           },
+          "mob": {
+            "type": "ref",
+            "ref": "#mob"
+          },
+          "who": {
+            "type": "array",
+            "maxLength": 20,
+            "items": {
+              "type": "ref",
+              "ref": "#whoMay"
+            },
+            "description": "Who may use each of its program's actions, in place of the action's own who: each action named once."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"
@@ -61,10 +74,6 @@
         "uri": {
           "type": "string",
           "format": "at-uri"
-        },
-        "cid": {
-          "type": "string",
-          "format": "cid"
         }
       }
     },
@@ -82,6 +91,94 @@
           ],
           "maxLength": 32,
           "description": "How views draw it: a badge, or a grid, a board drawn from its values, for a type that has one (chess, its board as FEN). A view draws a badge for a kind it doesn't know."
+        }
+      }
+    },
+    "mob": {
+      "type": "object",
+      "required": [
+        "home",
+        "short"
+      ],
+      "description": "An object that moves among places, as a creature in a MUD does. At most 4096 bytes as JSON.",
+      "properties": {
+        "home": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "A place: the record key of one of the account's rooms (lower case letters, digits and hyphens), or a place of the hub's."
+        },
+        "roams": {
+          "type": "array",
+          "maxLength": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "description": "The places it may go, or [\"*\"] for anywhere it may. Without it, only its home."
+        },
+        "short": {
+          "type": "string",
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "description": "Its line in a room's description: \"A small robot dog is here.\""
+        },
+        "long": {
+          "type": "string",
+          "maxGraphemes": 1000,
+          "maxLength": 10000,
+          "description": "What looking at it shows."
+        },
+        "handlers": {
+          "type": "array",
+          "maxLength": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "description": "Who may look after it besides its keeper: Sets of people, as the hub reads them: a DID, board:NAME, group:NAME or list:AT-URI (a list of the record's own account), with ?days conditions."
+        },
+        "speed": {
+          "type": "ref",
+          "ref": "#speed"
+        }
+      }
+    },
+    "speed": {
+      "type": "object",
+      "description": "How fast it moves, in whole centimetres a second (140 is 1.4 metres a second). Run is no slower than walk.",
+      "properties": {
+        "walk": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      }
+    },
+    "whoMay": {
+      "type": "object",
+      "required": [
+        "action",
+        "sets"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "One of its program's actions, by name."
+        },
+        "sets": {
+          "type": "array",
+          "maxLength": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "description": "Sets of people, as the hub reads them: a DID, board:NAME, group:NAME or list:AT-URI (a list of the record's own account), with ?days conditions."
         }
       }
     }

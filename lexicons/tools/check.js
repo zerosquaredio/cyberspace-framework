@@ -142,7 +142,37 @@ const samples = [
         program: { sha256: sha, uri: `at://${did}/${N}.asset.item/${sha}` },
         input: { name: 'Berlin' }, interval: 600, look: { kind: 'badge' }, createdAt: now,
     }],
+    [`${N}.asset.item`, "a board's value type, based on another", {
+        $type: `${N}.asset.item`, name: 'dice', description: { short: 'A value type for live objects' }, kind: 'type', themes: [],
+        versions: [{ form: 'type', file: file('application/json'), blob: { ...blob, mimeType: 'application/json' } }],
+        rating: 'general', licence: { id: 'CC0-1.0' },
+        permissions: { use: 'anyone', copy: 'anyone', restyle: 'nobody', remix: 'anyone' }, credit: { author: 'x' },
+        basedOn: { uri: `at://${did}/${N}.asset.item/${sha}` },
+        createdAt: now,
+    }],
+    [`${N}.world.object`, 'a mob, and who may use its actions', {
+        $type: `${N}.world.object`, title: 'A robot dog',
+        program: { sha256: sha, uri: `at://${did}/${N}.asset.item/${sha}` },
+        input: {}, look: { kind: 'badge' },
+        mob: { home: 'kennel', roams: ['*'], short: 'A small robot dog is here.', long: 'It wags.', handlers: [did], speed: { walk: 140, run: 400 } },
+        who: [{ action: 'pet', sets: ['board:coolbbs', did] }],
+        createdAt: now,
+    }],
+    [`${N}.world.place`, 'a room with exits, spots, a door and a portal', {
+        $type: `${N}.world.place`, title: 'The Reading Room', description: 'Shelves of old disks.',
+        size: [2050, 1400],
+        exits: [{ name: 'east', to: 'hall' }],
+        spots: [{ spot: 'exit:east', at: [950, 0] }, { spot: 'exit:out', at: [0, -650] }, { spot: 'portal:mud', at: [-900, 300] }],
+        door: { name: 'the reading room' },
+        enter: ['board:coolbbs'],
+        portals: [{ name: 'mud', title: 'The Old MUD', description: 'From 1994.', outsiders: 'join' }],
+        createdAt: now,
+    }],
+    [`${N}.world.place`, 'a bare room', { $type: `${N}.world.place`, title: 'The Hall', createdAt: now }],
 ];
+samples.push([`${N}.asset.item`, "a program setting a board's type", {
+    ...samples[5][2], manifest: { fetch: [], values: `at://${did}/${N}.asset.item/${sha}`, moreValues: ['counter'] },
+}]);
 // ones that must fail
 const bad = [
     [`${N}.world.object`, 'old look string', { ...samples[7][2], look: 'badge' }],
@@ -150,6 +180,13 @@ const bad = [
     [`${N}.leaf.listing`, 'name 81 graphemes', { ...samples[0][2], name: 'x'.repeat(81) }],
     [`${N}.asset.item`, 'no versions', { ...samples[3][2], versions: [] }],
     [`${N}.asset.item`, 'action with no who', { ...samples[6][2], manifest: { fetch: [], values: 'counter', actions: [{ name: 'add' }] } }],
+    [`${N}.world.object`, 'speed in metres', { ...samples[11][2], mob: { ...samples[11][2].mob, speed: { walk: 1.4 } } }],
+    [`${N}.world.object`, 'who as a map', { ...samples[11][2], who: { pet: [did] } }],
+    [`${N}.world.object`, 'roams as a word', { ...samples[11][2], mob: { ...samples[11][2].mob, roams: 'any' } }],
+    [`${N}.world.place`, 'size in metres', { ...samples[12][2], size: [20.5, 14] }],
+    [`${N}.world.place`, 'too small', { ...samples[12][2], size: [300, 1400] }],
+    [`${N}.world.place`, 'spots as a map', { ...samples[12][2], spots: { 'exit:east': [950, 0] } }],
+    [`${N}.world.place`, 'no title', { $type: `${N}.world.place`, createdAt: now }],
 ];
 for (const [id, what, rec] of samples) {
     try {

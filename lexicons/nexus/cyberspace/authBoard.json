@@ -5,7 +5,7 @@
     "main": {
       "type": "permission-set",
       "title": "Publish this BBS to Cyberspace hubs",
-      "detail": "Write this BBS's listing, status, art, models and live objects, which Cyberspace hubs read to list and show it. New kinds of Cyberspace record are added here as the framework grows.",
+      "detail": "Write this BBS's listing, status, art, models, live objects and rooms, which Cyberspace hubs read to list and show it. New kinds of Cyberspace record are added here as the framework grows.",
       "permissions": [
         {
           "type": "permission",
@@ -15,7 +15,8 @@
             "nexus.cyberspace.leaf.status",
             "nexus.cyberspace.asset.item",
             "nexus.cyberspace.asset.catalogue",
-            "nexus.cyberspace.world.object"
+            "nexus.cyberspace.world.object",
+            "nexus.cyberspace.world.place"
           ]
         }
       ]

@@ -19,6 +19,7 @@ project account at the switch to the final names
 | `nexus.cyberspace.asset.item` | An asset: art, a model, a program (key: the SHA-256 of its first file) | a BBS |
 | `nexus.cyberspace.asset.catalogue` | An account's assets, in order (`self`) | a BBS |
 | `nexus.cyberspace.world.object` | A live object (key: its name) | a BBS |
+| `nexus.cyberspace.world.place` | A room, which a hub may host as a place (key: the room's id) | a BBS |
 | `nexus.cyberspace.defs` | Definitions the others share | |
 | `nexus.cyberspace.authBoard` | The permission set a BBS's account asks for | |
 | `nexus.cyberspace.authHub` | The permission set a hub's account asks for | |
