@@ -5,11 +5,12 @@ and the permission sets boards and hubs ask for. They are dedicated to the
 public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 (SPDX: `CC0-1.0`), so anyone may write software that reads or writes them.
 
-**Status: drafts.** None is published yet. They are published to the
-project account at the switch to the final names
+**Status: published** (2026-12-04) to the project account,
+`did:plc:pt2ljmqqyqktirjw5d74vikk`, with each group's DNS record in place.
+They are now permanent: change them only as the rules below allow. The hub
+and the boards move to them at the switch
 ([record_names.md](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/record_names.md)
-§4, stage 3). Until then the hub and the boards publish under
-`nexus.cyberspace.dev.*`.
+§4, stage 3); until then they publish under `nexus.cyberspace.dev.*`.
 
 | Lexicon | What it is | Published by |
 |---|---|---|
