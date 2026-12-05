@@ -8,9 +8,9 @@ public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/
 **Status: published** (2026-12-04) to the project account,
 `did:plc:pt2ljmqqyqktirjw5d74vikk`, with each group's DNS record in place.
 They are now permanent: change them only as the rules below allow. The hub
-and the boards move to them at the switch
+and the boards use them since the switch on 5 December 2026
 ([record_names.md](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/record_names.md)
-§4, stage 3); until then they publish under `nexus.cyberspace.dev.*`.
+§4, stage 3); `nexus.cyberspace.dev.*` stays for development.
 
 | Lexicon | What it is | Published by |
 |---|---|---|
