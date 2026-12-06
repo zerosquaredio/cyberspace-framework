@@ -732,6 +732,14 @@ decks is seen by the two of them unless both choose otherwise; and a
 busy link shows how busy, never what passes. Where the line falls
 between the two is for later.
 
+*Open:* drawing a link to something that isn't in the room (a deck's
+owner elsewhere, a program running on a node far away). Ways to try: a
+stub that runs to the room's edge, or out by the exit it would take, and
+ends in a labelled marker ("to cybernode"); levels, local links drawn
+inside a room and the whole line only as one zooms out to a district or
+the netmap; or a trunk, every outside link of a room bundled into one
+line to the network, opened to see what's in it.
+
 ### 8.3 Views and the live model
 
 Once there is a space (anyone present, in 3D or not), the hub serves a
