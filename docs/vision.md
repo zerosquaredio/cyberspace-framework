@@ -1339,8 +1339,9 @@ and that node's permissions. Data runs into the real world too: a light
 switch in a room, connected to its owner's terminal, can turn a real
 USB light on their computer on and off, and a camera pointed at the
 light can feed a picture frame beside the switch. Devices are the
-owner's alone until a rule with limits says otherwise, and the node,
-not the object, decides each time. Terminals can be hidden in the ordinary
+owner's alone until the owner explicitly allows others, named people,
+a group or anyone in the room, with a limit on how often; the node, not
+the object, decides each time. Terminals can be hidden in the ordinary
 view; the netmap (§8.2) always draws them, a hidden one as a plain
 marker, a circle on the wall, showing its owner and usable like any
 terminal, with its connections to the room's objects as lines of data.
