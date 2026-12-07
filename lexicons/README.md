@@ -25,6 +25,30 @@ and the boards use them since the switch on 5 December 2026
 | `nexus.cyberspace.authBoard` | The permission set a BBS's account asks for | |
 | `nexus.cyberspace.authHub` | The permission set a hub's account asks for | |
 
+### The protocols (drafts, not yet published)
+
+The calls and messages between a hub and the programs that connect to it,
+as the hub's manifest (`/.well-known/cyberspace`) names them
+([build_versioned_interfaces.md](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/build_versioned_interfaces.md)).
+Drafts until they are published (its step 6): until then they may still
+change. The hub keeps a copy for its tests, which check its real calls and
+messages against them (its `scripts/sync_lexicons.sh`).
+
+| Lexicons | What they are |
+|---|---|
+| `nexus.cyberspace.leaf.getFile` | A file a board or node offers, by its hash, asked for by the hub |
+| `nexus.cyberspace.board.*` | A board's calls: `reportPresence`, `signOn`, and its door's `getChatTicket`, `listChatPeople`, `listMutes`, `mute`, `report`; `defs` |
+| `nexus.cyberspace.node.*` | A node's lists, asked for by the hub: `listFiles`, `listSites`, `listAccounts`; `defs` |
+| `nexus.cyberspace.space.*` | The live model's messages: from the hub `snapshot`, `change`, `notice`, `acted`, `moved`; from a view `go`, `approach`, `walk`, `head`, `stop`, `jump`, `use`, `at`; `defs` |
+
+Two things Lexicon can't say, written in the descriptions instead: a
+number with a fraction (the live model's positions, speeds and headings,
+in metres; Lexicon has only whole numbers, and its `unknown` is always an
+object), and an object keyed by its own data (`listChatPeople`'s
+`labels`). The live model's entities are told apart by their `type`
+rather than `$type`, so each is checked as `defs#entity` and then as the
+definition its type names.
+
 ## Rules for changing them
 
 Once published, a Lexicon can only grow
