@@ -1451,6 +1451,35 @@ that:
 For the directory, AT itself does most of the work: each hub's listings are
 records, and other hubs subscribe to them.
 
+**Direct links: a hub is another hub's leaf** (the owner's direction,
+2026-12-06). Two hubs connect by each registering the other as a leaf of
+kind `hub`, with a record on each side, as a board and its hub link
+(§4.1). Nothing else is shared: each hub keeps its own rooms, members,
+chat and rules, so a broken link only closes the doors between them,
+and nothing needs merging afterwards.
+- **Portals between them are handoffs, not jacking in.** Going through
+  a door into a board leaves a person in the hub, shown jacked in at its
+  entrance. Going through a door to another hub hands them over (§5.3):
+  they leave the first hub's space, and its presence shows that they
+  left, not where they are. Coming back is a handoff the other way.
+- **The other hub decides whether to let them in,** under its own
+  membership, bans and blocks. The first hub's ticket says who they are
+  (their DID) and may vouch for them; it can't override the other hub's
+  rules. Nothing about the person but their DID crosses unless they
+  choose; their look comes from their own AT repo, so it goes with them.
+- **They're told before they cross:** "you're leaving X for Y, which has
+  its own terms and privacy notice", since the other hub is run by
+  someone else, and a direct connection to it shows them their address.
+  If the other hub offers relaying, "keep me relayed" (§5.3) still
+  applies.
+- **Terminals can be linked across the two,** carrying data between a
+  terminal in a room on one hub and a terminal in a room on the other,
+  through the hubs' link. Each hub applies its own permissions, bans and
+  limits at its side, as it does with any node (§8.9).
+- The interfaces between hubs are versioned like the others, so two
+  hubs agree on a version when they link, and each one's manifest says
+  what it offers another hub.
+
 ## 11. Open questions
 
 - ~~**Record type names beyond BBSes.**~~ Decided: `nexus.cyberspace.*`,
