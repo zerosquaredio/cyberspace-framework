@@ -1346,6 +1346,14 @@ view; the netmap (§8.2) always draws them, a hidden one as a plain
 marker, a circle on the wall, showing its owner and usable like any
 terminal, with its connections to the room's objects as lines of data.
 
+The hub sets the interfaces, not the programs: the format of terminals
+and of the data between them and objects, and the API a node uses to
+talk to the hub. Anyone can write their own node program, connected to
+whatever devices they have, as long as what it sends meets those
+formats, as any board program that speaks the hub's protocol can join.
+The hub enforces its own bans, blocks and limits at its side, trusting
+no node to.
+
 Terminals and nodes are many to many. A deck can control several nodes
 its owner runs on different machines; a terminal can give access to
 several nodes at once, perhaps merged into one view; and one computer
