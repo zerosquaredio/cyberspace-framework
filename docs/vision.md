@@ -1352,7 +1352,13 @@ talk to the hub. Anyone can write their own node program, connected to
 whatever devices they have, as long as what it sends meets those
 formats, as any board program that speaks the hub's protocol can join.
 The hub enforces its own bans, blocks and limits at its side, trusting
-no node to.
+no node to. The interfaces are versioned as the live model is (§8.3): a
+core every hub serves that only grows within a major version, hubs'
+own additions as named extensions, and a public manifest on each hub
+listing its versions and extensions with their schemas, so anyone
+writing a node program can find what a hub expects. A node says which
+versions it speaks when it connects, and an old major version keeps
+working for a stated time after a new one.
 
 Terminals and nodes are many to many. A deck can control several nodes
 its owner runs on different machines; a terminal can give access to
