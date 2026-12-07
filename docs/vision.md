@@ -1476,9 +1476,24 @@ and nothing needs merging afterwards.
   terminal in a room on one hub and a terminal in a room on the other,
   through the hubs' link. Each hub applies its own permissions, bans and
   limits at its side, as it does with any node (§8.9).
-- The interfaces between hubs are versioned like the others, so two
-  hubs agree on a version when they link, and each one's manifest says
-  what it offers another hub.
+- **Linking is its own registration, and needs a common core.** Two hubs
+  link only if both speak the framework's core formats (the
+  `nexus.cyberspace.*` lexicons, §2.2: how people, leaves, rooms and
+  presence are described) at a version both know. Without that in
+  common, they can't link at all. Each one's extensions are optional
+  between them, and each one's manifest says what it offers another hub.
+- **A person crosses if the other hub would take them:** either they're
+  already a member of both, or the other hub allows people to come over
+  from linked hubs and makes them a registration when they arrive, as it
+  would for a board's member (§6.4). Which hubs it takes people from,
+  and on what terms, are its admin's settings.
+- **Bringing one's deck along is more.** A deck is a node registered with
+  the first hub. For it to come too, both hubs must speak a common node
+  interface version (§8.9), and the other hub must allow visitors' nodes.
+  If it does, the node registers with the other hub too, for as long as
+  its owner is there, under that hub's rules, limits and lapsing. If it
+  doesn't, the person crosses without their deck, and is told so before
+  they go.
 
 ## 11. Open questions
 
