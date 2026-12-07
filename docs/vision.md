@@ -1487,6 +1487,19 @@ and nothing needs merging afterwards.
   from linked hubs and makes them a registration when they arrive, as it
   would for a board's member (§6.4). Which hubs it takes people from,
   and on what terms, are its admin's settings.
+- **Its rules can name groups from the other side,** "everyone
+  registered at board X", where X is a board linked to the hub they're
+  coming from. The source hub vouches for the person during the
+  handoff: its signed ticket says who they are and which of its boards
+  they're a confirmed member of (§6.4), and expires within minutes.
+  - The destination trusts that as far as it trusts the source hub,
+    which is why it is a setting per linked hub.
+  - The ticket carries only the memberships the destination's rules ask
+    about, not every board the person uses, and the person is told what
+    it says before they cross.
+  - It holds only while it's true: it is checked again at each crossing,
+    and ends if the person leaves board X, board X leaves the source hub,
+    or the hubs unlink.
 - **Bringing one's deck along is more.** A deck is a node registered with
   the first hub. For it to come too, both hubs must speak a common node
   interface version (§8.9), and the other hub must allow visitors' nodes.
