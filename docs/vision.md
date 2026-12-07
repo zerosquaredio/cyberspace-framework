@@ -1034,9 +1034,12 @@ world.
 | Inside the hub (light objects only) | Sandboxed code with a strict CPU budget | Hub |
 | The leaf it came from | Through the leaf's tunnel | Leaf |
 | The owner's own computer | Their client, or a small companion program (a [resource node](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/resource_node.md)) | Owner |
-| Anywhere else (a cloud server, a home lab) | An endpoint the hub connects to | Owner |
+| Anywhere else (a cloud server, a home lab) | Through a resource node there, or one the owner points at it | Owner |
 
-To the hub, the last three are the same: a remote backend whose updates
+Every backend outside the hub comes in through a resource node and one
+of its terminals in the room (§8.9), so it has an owner and that node's
+permissions; the hub's own backends connect to the hub's terminal. To
+the hub, the last three are the same: a remote backend whose updates
 it relays through the live model (§8.3), with a bandwidth and update-rate
 limit per object. If the backend goes offline, the interface stays,
 showing that it's offline.
@@ -1329,8 +1332,15 @@ A node is virtual and unseen: it acts in a room only through a terminal
 placed there, with the room owner's permission. Its owner then connects
 that terminal to objects in the room, and data runs both ways along
 those connections. Every data-driven object in a room is connected to a
-terminal, and every terminal has a clear owner. The hub has terminals
-too, for what it drives itself. Terminals can be hidden in the ordinary
+terminal, and every terminal has a clear owner. The hub has a terminal
+in every room where it runs anything, a board's live objects among
+them. Every outside backend comes in through a node, so it has an owner
+and that node's permissions. Data runs into the real world too: a light
+switch in a room, connected to its owner's terminal, can turn a real
+USB light on their computer on and off, and a camera pointed at the
+light can feed a picture frame beside the switch. Devices are the
+owner's alone until a rule with limits says otherwise, and the node,
+not the object, decides each time. Terminals can be hidden in the ordinary
 view; the netmap (§8.2) always draws them, a hidden one as a plain
 marker, a circle on the wall, showing its owner and usable like any
 terminal, with its connections to the room's objects as lines of data.
