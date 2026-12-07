@@ -732,8 +732,11 @@ decks is seen by the two of them unless both choose otherwise; and a
 busy link shows how busy, never what passes. Where the line falls
 between the two is for later.
 
-*Open:* drawing a link to something that isn't in the room (a deck's
-owner elsewhere, a program running on a node far away). Ways to try: a
+*Partly settled (2026-12-06):* a node acts in a room only through a
+terminal placed there (§8.9), so an object's link always ends at a
+terminal in the same room, and only the terminal's link to its node
+leaves it. *Open:* drawing that link, and others to something that
+isn't in the room (a deck's owner elsewhere). Ways to try: a
 stub that runs to the room's edge, or out by the exit it would take, and
 ends in a labelled marker ("to cybernode"); levels, local links drawn
 inside a room and the whole line only as one zooms out to a district or
@@ -1296,14 +1299,50 @@ Suggested order, mostly without 3D:
 
 ### 8.9 Decks and terminals
 
-A person's resource node (the small companion program of §8.8, on their
-own machine) is, in the space, their **cyberdeck**: their own way in to
-information that lives outside the shared world (their files, accounts,
-feeds and cameras), and the device they read the world's places and
-objects with, and send to them from. It goes with them, and what it shows
-them is on its own screen. A headed leaf can have a node too, its
-**terminal** or port, fixed in its places and open to its members and
-whoever else it lets in.
+A **node** is the resource program (the small companion program of
+§8.8), on someone's own hardware or a virtual machine, and in the space,
+that program as the world sees it. A **terminal** is any object in the
+space through which someone uses a node; one node can have several. A
+person's **cyberdeck** is their own terminal to their own node: their way
+in to information that lives outside the shared world (their files,
+accounts, feeds and cameras), and the device they read the world's
+places and objects with, and send to them from. It goes with them, and
+what it shows them is on its own screen. A board or other headed leaf
+can have a node too, with terminals fixed in its places. Its sysop
+registers it to the board or to themselves; registered to the board, its
+members are a group it can let in from the start.
+
+Nodes are the same for people and boards: the same program and the same
+permissions (allow lists, deny lists and groups). Each starts open to its
+owner alone; a board's sysop is offered "let this board's members in" as
+the first step. Owning a node means controlling what it grants everyone
+else, and those rights come from who is signed in, not from the
+terminal: a sysop at their board's terminal has them as a person has
+them at their deck.
+
+Every node is registered to an AT account the hub knows, a person's or
+a board's. Once registered it stays reachable while its owner is signed
+out, as its rules allow, and lapses only after being offline for a
+while.
+
+A node is virtual and unseen: it acts in a room only through a terminal
+placed there, with the room owner's permission. Its owner then connects
+that terminal to objects in the room, and data runs both ways along
+those connections. Every data-driven object in a room is connected to a
+terminal, and every terminal has a clear owner. The hub has terminals
+too, for what it drives itself. Terminals can be hidden in the ordinary
+view; the netmap (§8.2) always draws them, a hidden one as a plain
+marker, a circle on the wall, showing its owner and usable like any
+terminal, with its connections to the room's objects as lines of data.
+
+Terminals and nodes are many to many. A deck can control several nodes
+its owner runs on different machines; a terminal can give access to
+several nodes at once, perhaps merged into one view; and one computer
+can run several nodes under different accounts, each with its own owner
+and terminal. A board's node, likely on the board's own server, can
+serve its members as the board chooses: a folder for each, say, for
+their own files or for things they sell, all reachable from the world
+through the board's terminals.
 
 People share by their decks meeting: browsing what another deck or a
 terminal is open to them, or being offered a file that waits until they
