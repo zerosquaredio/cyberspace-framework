@@ -170,6 +170,18 @@ const samples = [
     }],
     [`${N}.world.place`, 'a bare room', { $type: `${N}.world.place`, title: 'The Hall', createdAt: now }],
 ];
+samples.push([`${N}.leaf.manifest`, "a board's files, by hash", {
+    $type: `${N}.leaf.manifest`,
+    protocols: [{ name: 'board', version: '1.0' }, { name: 'leaf', version: '1.0' }],
+    files: [
+        { sha256: sha, size: 412233, kind: 'model', mediaType: 'model/gltf-binary', for: `at://${did}/${N}.world.place/reading-room` },
+        { sha256: sha, size: 6410, kind: 'ansi', for: 'splash' },
+        { sha256: sha, size: 98112, kind: 'sound', mediaType: 'audio/ogg', for: 'slot:person' },
+    ],
+    totalBytes: 516755,
+    updatedAt: now,
+}]);
+samples.push([`${N}.leaf.manifest`, 'nothing yet', { $type: `${N}.leaf.manifest`, files: [], updatedAt: now }]);
 samples.push([`${N}.asset.item`, "a program setting a board's type", {
     ...samples[5][2], manifest: { fetch: [], values: `at://${did}/${N}.asset.item/${sha}`, moreValues: ['counter'] },
 }]);
@@ -187,6 +199,9 @@ const bad = [
     [`${N}.world.place`, 'too small', { ...samples[12][2], size: [300, 1400] }],
     [`${N}.world.place`, 'spots as a map', { ...samples[12][2], spots: { 'exit:east': [950, 0] } }],
     [`${N}.world.place`, 'no title', { $type: `${N}.world.place`, createdAt: now }],
+    [`${N}.leaf.manifest`, 'a file with no size', { $type: `${N}.leaf.manifest`, files: [{ sha256: sha, kind: 'model' }], updatedAt: now }],
+    [`${N}.leaf.manifest`, 'a short hash', { $type: `${N}.leaf.manifest`, files: [{ sha256: 'abc', size: 1, kind: 'model' }], updatedAt: now }],
+    [`${N}.leaf.manifest`, 'protocols as a map', { $type: `${N}.leaf.manifest`, protocols: { board: '1.0' }, files: [], updatedAt: now }],
 ];
 for (const [id, what, rec] of samples) {
     try {

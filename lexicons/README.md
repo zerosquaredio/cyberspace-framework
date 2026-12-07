@@ -16,6 +16,7 @@ and the boards use them since the switch on 5 December 2026
 |---|---|---|
 | `nexus.cyberspace.leaf.listing` | A BBS's listing (record key `self`) | the BBS |
 | `nexus.cyberspace.leaf.status` | Its status as its sysop declares it (`self`) | the BBS |
+| `nexus.cyberspace.leaf.manifest` | What it needs a hub to set up by default: every file of its rooms, objects, art and looks, by hash, served by the BBS itself (`self`; draft) | the BBS |
 | `nexus.cyberspace.hub.observedStatus` | Whether a hub sees a BBS connected (key: the BBS's DID) | a hub |
 | `nexus.cyberspace.asset.item` | An asset: art, a model, a program (key: the SHA-256 of its first file) | a BBS |
 | `nexus.cyberspace.asset.catalogue` | An account's assets, in order (`self`) | a BBS |
