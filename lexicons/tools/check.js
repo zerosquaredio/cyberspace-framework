@@ -185,7 +185,9 @@ samples.push([`${N}.asset.item`, 'a piece with no blob, served by its board', {
     ...samples[3][2], versions: samples[3][2].versions.map(({ blob: _blob, ...v }) => v),
 }]);
 samples.push([`${N}.world.place`, 'a room with its own model and sound', {
-    $type: `${N}.world.place`, title: 'The Cellar', model: file('model/gltf-binary'), sound: file('audio/ogg'), createdAt: now,
+    $type: `${N}.world.place`, title: 'The Cellar', model: file('model/gltf-binary'), sound: file('audio/ogg'),
+    soundCredit: { text: 'Ambient Wave 34 by Erokia', url: 'https://freesound.org/s/422094/', licence: 'CC-BY-4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+    createdAt: now,
 }]);
 samples.push([`${N}.asset.item`, 'a sound', {
     ...samples[3][2], name: 'Drips', versions: [{ form: 'audio', file: file('audio/ogg') }],
@@ -207,6 +209,7 @@ const bad = [
     [`${N}.world.object`, 'who as a map', { ...samples[11][2], who: { pet: [did] } }],
     [`${N}.world.object`, 'roams as a word', { ...samples[11][2], mob: { ...samples[11][2].mob, roams: 'any' } }],
     [`${N}.world.place`, 'size in metres', { ...samples[12][2], size: [20.5, 14] }],
+    [`${N}.world.place`, 'a credit with no text', { ...samples[12][2], soundCredit: { licence: 'CC0-1.0' } }],
     [`${N}.world.place`, 'a model with a short hash', { ...samples[12][2], model: { sha256: 'abc', size: 10, mediaType: 'model/gltf-binary' } }],
     [`${N}.world.place`, 'too small', { ...samples[12][2], size: [300, 1400] }],
     [`${N}.world.place`, 'spots as a map', { ...samples[12][2], spots: { 'exit:east': [950, 0] } }],

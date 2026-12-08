@@ -78,10 +78,20 @@
             "ref": "nexus.cyberspace.defs#fileRef",
             "description": "The room's own model (model/gltf-binary), drawn at its own size in place of the built-in floor and walls. Named by hash: the board serves it, listed in its manifest for this record."
           },
+          "modelCredit": {
+            "type": "ref",
+            "ref": "#fileCredit",
+            "description": "Who made the room's model, and its licence, shown wherever the hub draws it. Needed for a model whose licence asks for credit."
+          },
           "sound": {
             "type": "ref",
             "ref": "nexus.cyberspace.defs#fileRef",
             "description": "A loop played quietly while you're in the room, for viewers who turned sound on: Ogg Vorbis or Opus (audio/ogg). Named by hash: the board serves it, listed in its manifest for this record."
+          },
+          "soundCredit": {
+            "type": "ref",
+            "ref": "#fileCredit",
+            "description": "Who made the room's sound, and its licence, shown while it plays. Needed for a sound whose licence asks for credit."
           },
           "createdAt": {
             "type": "string",
@@ -178,6 +188,38 @@
           ],
           "maxLength": 16,
           "description": "Whether someone who isn't a member of the board may go through and join it there, or is refused. Refused if not given."
+        }
+      }
+    },
+    "fileCredit": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "description": "Credit for a file a room uses: who made it and under what licence.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxGraphemes": 200,
+          "maxLength": 2000,
+          "description": "The credit as shown, such as \"Ambient Wave 34 by Erokia\"."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512,
+          "description": "Where the work is, or its maker."
+        },
+        "licence": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Its licence, as an SPDX id such as CC-BY-4.0, or \"custom\"."
+        },
+        "licenceUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512,
+          "description": "The licence's text."
         }
       }
     }
