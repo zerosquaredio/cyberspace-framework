@@ -184,6 +184,12 @@ samples.push([`${N}.leaf.manifest`, "a board's files, by hash", {
 samples.push([`${N}.asset.item`, 'a piece with no blob, served by its board', {
     ...samples[3][2], versions: samples[3][2].versions.map(({ blob: _blob, ...v }) => v),
 }]);
+samples.push([`${N}.world.place`, 'a room with its own model and sound', {
+    $type: `${N}.world.place`, title: 'The Cellar', model: file('model/gltf-binary'), sound: file('audio/ogg'), createdAt: now,
+}]);
+samples.push([`${N}.asset.item`, 'a sound', {
+    ...samples[3][2], name: 'Drips', versions: [{ form: 'audio', file: file('audio/ogg') }],
+}]);
 samples.push([`${N}.leaf.manifest`, 'nothing yet', { $type: `${N}.leaf.manifest`, files: [], updatedAt: now }]);
 samples.push([`${N}.asset.item`, "a program setting a board's type", {
     ...samples[5][2], manifest: { fetch: [], values: `at://${did}/${N}.asset.item/${sha}`, moreValues: ['counter'] },
@@ -199,6 +205,7 @@ const bad = [
     [`${N}.world.object`, 'who as a map', { ...samples[11][2], who: { pet: [did] } }],
     [`${N}.world.object`, 'roams as a word', { ...samples[11][2], mob: { ...samples[11][2].mob, roams: 'any' } }],
     [`${N}.world.place`, 'size in metres', { ...samples[12][2], size: [20.5, 14] }],
+    [`${N}.world.place`, 'a model with a short hash', { ...samples[12][2], model: { sha256: 'abc', size: 10, mediaType: 'model/gltf-binary' } }],
     [`${N}.world.place`, 'too small', { ...samples[12][2], size: [300, 1400] }],
     [`${N}.world.place`, 'spots as a map', { ...samples[12][2], spots: { 'exit:east': [950, 0] } }],
     [`${N}.world.place`, 'no title', { $type: `${N}.world.place`, createdAt: now }],

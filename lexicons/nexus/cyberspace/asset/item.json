@@ -145,6 +145,7 @@
           "type": "string",
           "knownValues": [
             "ansi",
+            "audio",
             "image",
             "model",
             "program",

@@ -73,6 +73,16 @@
             },
             "description": "Ways into the board's text worlds: going through one opens the board's terminal there."
           },
+          "model": {
+            "type": "ref",
+            "ref": "nexus.cyberspace.defs#fileRef",
+            "description": "The room's own model (model/gltf-binary), drawn at its own size in place of the built-in floor and walls. Named by hash: the board serves it, listed in its manifest for this record."
+          },
+          "sound": {
+            "type": "ref",
+            "ref": "nexus.cyberspace.defs#fileRef",
+            "description": "A loop played quietly while you're in the room, for viewers who turned sound on: Ogg Vorbis or Opus (audio/ogg). Named by hash: the board serves it, listed in its manifest for this record."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"
