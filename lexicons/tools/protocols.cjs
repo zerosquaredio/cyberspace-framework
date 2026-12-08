@@ -352,6 +352,7 @@ write('nexus.cyberspace.space.defs', {
             zone: str(300),
             near: str(300),
             at: point('Where a mob stands.'),
+            facing: int({ minimum: 0, maximum: 360, description: 'The way a mob faces: degrees clockwise from north.' }),
             values: { type: 'unknown', description: 'Its values, as its type says.' },
             updatedAt: datetime,
             stale: bool,
@@ -443,7 +444,14 @@ message('nexus.cyberspace.space.moved', 'Someone (person) or a mob (object) went
 said('nexus.cyberspace.space.go', 'Go through a door or gate of the place one is in.', { exit: str(40) }, ['exit']);
 said('nexus.cyberspace.space.approach', 'Walk up to someone or something, or (null) to the place\'s entrance.', { near: str(200) }, ['near'], ['near']);
 said('nexus.cyberspace.space.walk', 'Walk to a point of the place.' + decimals('x and z, metres east and south of its middle, both required'));
-said('nexus.cyberspace.space.head', 'Keep moving one way, scaled by speed.' + decimals('x, y and z, a vector up to 1 long east, up and south, all required'), { run: bool });
+said('nexus.cyberspace.space.head', 'Keep moving one way, scaled by speed.' + decimals('x, y and z, a vector up to 1 long east, up and south, all required'), {
+    run: bool,
+    facing: int({ minimum: 0, maximum: 360, description: 'The way one faces meanwhile (a view with a forward of its own: strafing, backing), degrees clockwise from north; without it, one faces the way one goes.' }),
+});
+said('nexus.cyberspace.space.face', 'Turn where one stands: to facing, or toward someone or something here (toward), one of the two.', {
+    facing: int({ minimum: 0, maximum: 360, description: 'Degrees clockwise from north.' }),
+    toward: str(200),
+});
 said('nexus.cyberspace.space.stop', 'Stop moving.');
 said('nexus.cyberspace.space.jump', 'Jump, straight up or a way.' + decimals('x, y and z, east, up and south, all or none'));
 said('nexus.cyberspace.space.use', 'Do one of an object\'s actions.', { object: str(300), action: str(64), args: { type: 'unknown', description: 'As the action asks.' } }, ['object', 'action']);
