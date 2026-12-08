@@ -138,8 +138,7 @@
       "type": "object",
       "required": [
         "form",
-        "file",
-        "blob"
+        "file"
       ],
       "properties": {
         "form": {
@@ -165,7 +164,8 @@
           "ref": "nexus.cyberspace.defs#fileRef"
         },
         "blob": {
-          "type": "blob"
+          "type": "blob",
+          "description": "The file as a blob in the publisher's account. Optional: a board serves its own files, listed in its manifest (nexus.cyberspace.leaf.manifest), and hubs fetch them from it; a blob is a fallback for while the board can't be reached."
         },
         "made": {
           "type": "string",

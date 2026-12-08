@@ -181,6 +181,9 @@ samples.push([`${N}.leaf.manifest`, "a board's files, by hash", {
     totalBytes: 516755,
     updatedAt: now,
 }]);
+samples.push([`${N}.asset.item`, 'a piece with no blob, served by its board', {
+    ...samples[3][2], versions: samples[3][2].versions.map(({ blob: _blob, ...v }) => v),
+}]);
 samples.push([`${N}.leaf.manifest`, 'nothing yet', { $type: `${N}.leaf.manifest`, files: [], updatedAt: now }]);
 samples.push([`${N}.asset.item`, "a program setting a board's type", {
     ...samples[5][2], manifest: { fetch: [], values: `at://${did}/${N}.asset.item/${sha}`, moreValues: ['counter'] },
