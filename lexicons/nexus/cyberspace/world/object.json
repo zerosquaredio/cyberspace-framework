@@ -51,6 +51,19 @@
             },
             "description": "Who may use each of its program's actions, in place of the action's own who: each action named once."
           },
+          "run": {
+            "type": "array",
+            "maxLength": 4,
+            "items": {
+              "type": "string",
+              "knownValues": [
+                "own",
+                "hub"
+              ],
+              "maxLength": 32
+            },
+            "description": "Where its program may run, in the order to try: own, its board's own compute (a node); hub, the hub showing it. None given is [\"hub\"]. Where none of them will run it, a hub shows it static, saying why."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"

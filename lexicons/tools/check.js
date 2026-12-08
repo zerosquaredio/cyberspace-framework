@@ -190,6 +190,7 @@ samples.push([`${N}.world.place`, 'a room with its own model and sound', {
 samples.push([`${N}.asset.item`, 'a sound', {
     ...samples[3][2], name: 'Drips', versions: [{ form: 'audio', file: file('audio/ogg') }],
 }]);
+samples.push([`${N}.world.object`, 'one that runs on its board, else the hub', { ...samples[7][2], run: ['own', 'hub'] }]);
 samples.push([`${N}.leaf.manifest`, 'nothing yet', { $type: `${N}.leaf.manifest`, files: [], updatedAt: now }]);
 samples.push([`${N}.asset.item`, "a program setting a board's type", {
     ...samples[5][2], manifest: { fetch: [], values: `at://${did}/${N}.asset.item/${sha}`, moreValues: ['counter'] },
@@ -198,6 +199,7 @@ samples.push([`${N}.asset.item`, "a program setting a board's type", {
 const bad = [
     [`${N}.world.object`, 'old look string', { ...samples[7][2], look: 'badge' }],
     [`${N}.world.object`, 'interval 30', { ...samples[7][2], interval: 30 }],
+    [`${N}.world.object`, 'run as a word', { ...samples[7][2], run: 'hub' }],
     [`${N}.leaf.listing`, 'name 81 graphemes', { ...samples[0][2], name: 'x'.repeat(81) }],
     [`${N}.asset.item`, 'no versions', { ...samples[3][2], versions: [] }],
     [`${N}.asset.item`, 'action with no who', { ...samples[6][2], manifest: { fetch: [], values: 'counter', actions: [{ name: 'add' }] } }],
