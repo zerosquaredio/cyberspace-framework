@@ -272,6 +272,15 @@ highest level you care about; the tools derive the lower ones, and anything
 missing above falls back to a lifted default.** Every asset has at least a
 flat image and a description, made by hand or derived.
 
+*Changed 2026-12-08, by the owner:* people make the look at each level
+they want shown well and check it themselves, with tools that draft the
+lower levels for them; the hub fills in only what they left out, and
+each hub sets how strict it is, up to refusing looks that aren't
+complete to the levels it requires. Deriving within 3D (a lighter model,
+smaller textures) is the hub's fallback; across kinds (a model to ANSI)
+it's a lift or the slot's default, never a generated picture. See the
+hub's [build_asset_levels.md](https://github.com/zerosquaredio/nexus-lounge/blob/master/docs/development/build_asset_levels.md).
+
 ### 6.2 ANSI art
 
 BBSes have a great deal of ANSI art: every board has logon screens and a
@@ -468,6 +477,11 @@ A tool that takes a model, image, ANSI file or other source, from
 wherever it came, and derives every level's version, measures each, and
 writes the asset record. It is also the vision's cached restyling (tier 2,
 §8.8), so they can be one tool.
+
+*Since 2026-12-08 (§6.1):* the baker drafts; the author finishes. Its
+versions are a starting point for each level, which the author reviews
+and fixes before publishing, and a version is marked checked only when
+they have.
 
 ### 7.1 Where assets come from
 
