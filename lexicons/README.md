@@ -40,7 +40,7 @@ messages against them (its `scripts/sync_lexicons.sh`).
 | `nexus.cyberspace.leaf.getFile` | A file a board or node offers, by its hash, asked for by the hub |
 | `nexus.cyberspace.board.*` | A board's calls: `reportPresence`, `signOn`, and its door's `getChatTicket`, `listChatPeople`, `listMutes`, `mute`, `report`; `defs` |
 | `nexus.cyberspace.node.*` | A node's lists, asked for by the hub: `listFiles`, `listSites`, `listAccounts`; `defs` |
-| `nexus.cyberspace.space.*` | The live model's messages: from the hub `snapshot`, `change`, `notice`, `acted`, `moved`; from a view `go`, `approach`, `walk`, `head`, `stop`, `jump`, `use`, `at`; `defs` |
+| `nexus.cyberspace.space.*` | The live model's messages: from the hub `snapshot`, `change`, `notice`, `acted`, `moved`, `commands`, `editing`, `edited`; from a view `go`, `approach`, `walk`, `head`, `stop`, `jump`, `use`, `at`, `build` (a command as typed) and `edit` (the edit API, version 1: a structured edit, as every view and tool builds); `defs` |
 
 Two things Lexicon can't say, written in the descriptions instead: a
 number with a fraction (the live model's positions, speeds and headings,
