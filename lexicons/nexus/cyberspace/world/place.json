@@ -96,6 +96,18 @@
           "createdAt": {
             "type": "string",
             "format": "datetime"
+          },
+          "items": {
+            "type": "ref",
+            "ref": "#items"
+          },
+          "mobs": {
+            "type": "ref",
+            "ref": "#mobs"
+          },
+          "reset": {
+            "type": "ref",
+            "ref": "#reset"
           }
         }
       }
@@ -220,6 +232,58 @@
           "format": "uri",
           "maxLength": 512,
           "description": "The licence's text."
+        }
+      }
+    },
+    "items": {
+      "type": "object",
+      "description": "What may be carried out of and into the room (build_building.md §10.3). A hub's default for a board's room: out, not in, at most 20 from elsewhere.",
+      "properties": {
+        "in": {
+          "type": "boolean",
+          "description": "Things from outside may be carried in."
+        },
+        "out": {
+          "type": "boolean",
+          "description": "Things may be carried out."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "How many things from elsewhere it holds."
+        }
+      }
+    },
+    "mobs": {
+      "type": "object",
+      "description": "The visiting mobs it takes (build_mobs.md §5).",
+      "properties": {
+        "visitors": {
+          "type": "unknown",
+          "description": "\"none\", \"own\" (the board's: the default), \"any\", or a list of sets of people, as enter has them."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "How many visiting at once (5 by default)."
+        }
+      }
+    },
+    "reset": {
+      "type": "object",
+      "description": "When what play changed in it is put back as built (build_building.md §10.4): every so many hours, and/or once it has been empty so many minutes; one or both. Left out: never.",
+      "properties": {
+        "every": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "empty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
         }
       }
     }
