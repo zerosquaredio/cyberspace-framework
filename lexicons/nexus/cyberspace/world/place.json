@@ -229,6 +229,17 @@
             "ref": "#furnitureSeat"
           },
           "description": "Where people may sit on it: each seat in the model's own frame, as its file has it. Sitting is the hub's; a view draws the sitter there."
+        },
+        "seatTurning": {
+          "type": "array",
+          "minLength": 2,
+          "maxLength": 2,
+          "items": {
+            "type": "integer",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "description": "How far a sitter may turn on any of its seats that gives no turning of its own, as a seat's turning."
         }
       }
     },
@@ -254,6 +265,17 @@
           "minimum": -360,
           "maximum": 360,
           "description": "Degrees a sitter is turned from the model's front, clockwise seen from above; 0 when not given."
+        },
+        "turning": {
+          "type": "array",
+          "minLength": 2,
+          "maxLength": 2,
+          "items": {
+            "type": "integer",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "description": "[left, right]: how far, in whole degrees, a sitter may turn from the seat's facing while sitting, left 0 or less (counterclockwise seen from above), right 0 or more; [-180, 180] is all the way round. The piece's seatTurning when not given, else 45 either way."
         }
       }
     },
