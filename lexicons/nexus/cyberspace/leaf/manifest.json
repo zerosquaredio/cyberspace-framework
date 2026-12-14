@@ -131,6 +131,11 @@
             "checked"
           ],
           "description": "How it was made at its level: hand, by a person; checked, drafted by a tool and looked over by its author, who changed what needed it. Without one, hand."
+        },
+        "credit": {
+          "type": "ref",
+          "ref": "nexus.cyberspace.world.place#fileCredit",
+          "description": "Who made the file, and its licence, where it's a look for a slot (\"for\": \"slot:door\", say): shown wherever the hub says what a look is. Needed for a file whose licence asks for credit."
         }
       }
     }
