@@ -220,6 +220,40 @@
           "minimum": -360,
           "maximum": 360,
           "description": "Degrees it's turned about the upright, as glTF turns (positive turns its front, +z, toward +x); 0 when not given."
+        },
+        "seats": {
+          "type": "array",
+          "maxLength": 8,
+          "items": {
+            "type": "ref",
+            "ref": "#furnitureSeat"
+          },
+          "description": "Where people may sit on it: each seat in the model's own frame, as its file has it. Sitting is the hub's; a view draws the sitter there."
+        }
+      }
+    },
+    "furnitureSeat": {
+      "type": "object",
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "type": "array",
+          "minLength": 3,
+          "maxLength": 3,
+          "items": {
+            "type": "integer",
+            "minimum": -5000,
+            "maximum": 5000
+          },
+          "description": "[x, y, z] in whole centimetres in the model's own frame (its front +z, up +y): where a sitter's hips rest."
+        },
+        "facing": {
+          "type": "integer",
+          "minimum": -360,
+          "maximum": 360,
+          "description": "Degrees a sitter is turned from the model's front, clockwise seen from above; 0 when not given."
         }
       }
     },
