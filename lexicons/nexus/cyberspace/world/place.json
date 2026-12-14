@@ -103,6 +103,15 @@
             "ref": "#fileCredit",
             "description": "Who made the room's sound, and its licence, shown while it plays. Needed for a sound whose licence asks for credit."
           },
+          "furniture": {
+            "type": "array",
+            "maxLength": 64,
+            "items": {
+              "type": "ref",
+              "ref": "#furniture"
+            },
+            "description": "Its furnishings: models the board serves, each standing where it says, at its own size. Drawn as they are; nothing moves them."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"
@@ -163,6 +172,54 @@
             "maximum": 50000
           },
           "description": "[across, deep] in whole centimetres from the room's middle."
+        }
+      }
+    },
+    "furniture": {
+      "type": "object",
+      "required": [
+        "name",
+        "model",
+        "at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Its name, to look at it by: sofa, desk. Each once in the room."
+        },
+        "model": {
+          "type": "ref",
+          "ref": "nexus.cyberspace.defs#fileRef",
+          "description": "Its model (model/gltf-binary), in metres, standing on the floor and facing +z. Named by hash: the board serves it, listed in its manifest for this record."
+        },
+        "modelCredit": {
+          "type": "ref",
+          "ref": "#fileCredit",
+          "description": "Who made its model, and its licence, shown wherever the hub says what it is. Needed for a model whose licence asks for credit."
+        },
+        "at": {
+          "type": "array",
+          "minLength": 2,
+          "maxLength": 2,
+          "items": {
+            "type": "integer",
+            "minimum": -50000,
+            "maximum": 50000
+          },
+          "description": "[across, deep] in whole centimetres from the room's middle: where its middle stands."
+        },
+        "up": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000,
+          "description": "How far above the floor it stands, in whole centimetres; 0 when not given."
+        },
+        "turn": {
+          "type": "integer",
+          "minimum": -360,
+          "maximum": 360,
+          "description": "Degrees it's turned about the upright, as glTF turns (positive turns its front, +z, toward +x); 0 when not given."
         }
       }
     },
