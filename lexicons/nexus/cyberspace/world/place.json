@@ -64,6 +64,15 @@
             },
             "description": "Sets of people, as the hub reads them: a DID, board:NAME, group:NAME or list:AT-URI (a list of the record's own account), with ?days conditions."
           },
+          "rights": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "string",
+              "maxLength": 600
+            },
+            "description": "Who else has the say over the room, given room rights by the board's sysops: its sound, someone's sound off there, and sending someone out of the board's rooms (not keeping them out, which is its sysops'). Sets as enter. A change needs no admin's approval again."
+          },
           "portals": {
             "type": "array",
             "maxLength": 5,
