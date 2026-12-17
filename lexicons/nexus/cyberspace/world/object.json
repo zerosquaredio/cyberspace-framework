@@ -43,6 +43,12 @@
             "ref": "nexus.cyberspace.defs#fileRef",
             "description": "Its own model (model/gltf-binary), drawn for it in place of its board's look for its slot: a mob's at its own size in metres, standing on the floor and facing +z. Named by hash: the board serves it, listed in its manifest for this record."
           },
+          "heightCm": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000,
+            "description": "How tall its own model is drawn, in centimetres, whatever its file says (a mob's pet at 80, a figure at 180), so nobody rescales files by hand. Left out: the file's own size."
+          },
           "modelCredit": {
             "type": "ref",
             "ref": "nexus.cyberspace.world.place#fileCredit",
