@@ -98,9 +98,10 @@
             "ansi",
             "program",
             "source",
-            "type"
+            "type",
+            "gallery"
           ],
-          "description": "What it is; each hub keeps files of each kind up to a size of its own."
+          "description": "What it is; each hub keeps files of each kind up to a size of its own; a gallery, gallery.hjson text listing models in order (leaf 1.2, build_galleries.md)."
         },
         "mediaType": {
           "type": "string",
@@ -136,6 +137,11 @@
           "type": "ref",
           "ref": "nexus.cyberspace.world.place#fileCredit",
           "description": "Who made the file, and its licence, where it's a look for a slot (\"for\": \"slot:door\", say): shown wherever the hub says what a look is. Needed for a file whose licence asks for credit."
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Where it is from the board's gallery's own folder, with '/', never above it (leaf 1.2): given for gallery files and for the models a gallery names, so the hub can find each model a gallery's path names."
         }
       }
     }
