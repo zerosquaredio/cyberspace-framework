@@ -136,6 +136,12 @@
           "reset": {
             "type": "ref",
             "ref": "#reset"
+          },
+          "houseRules": {
+            "type": "string",
+            "maxLength": 4000,
+            "maxGraphemes": 1000,
+            "description": "The room's house rules, shown at its door before anyone goes in; each person agrees to them once, and again when they change (the hub's plan H48 step 7). Left out: none."
           }
         }
       }
