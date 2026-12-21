@@ -90,6 +90,10 @@
             },
             "description": "Where its program may run, in the order to try: own, its board's own compute (a node); hub, the hub showing it. None given is [\"hub\"]. Where none of them will run it, a hub shows it static, saying why."
           },
+          "keepRunning": {
+            "type": "boolean",
+            "description": "Run it on its interval even while no one is in its room: one that gathers over time (a counter, a log). Without it a hub may pause it then, running it at once when someone comes or opens its page; the runs its program asks for still come. A mob always runs."
+          },
           "createdAt": {
             "type": "string",
             "format": "datetime"
