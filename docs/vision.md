@@ -120,7 +120,7 @@ This document mixes decisions with ideas. As of 2026-11-08:
 | Identity: leaves and users as AT accounts (§6.1 to §6.4) | **Decided**, and built for BBSes |
 | Record type names (§2.2) | **Decided** |
 | Stage 1: directory and tunnel | **Planned in detail** (Nexus Lounge hub plan) |
-| The 3D software: Overte (§8) | **Decided** as a choice; untested (§11) |
+| The 3D software: our own engine (§8) | **Decided**, and built; Overte, chosen first, was never tried |
 | Offers and agreements, sizing (§4) | Direction |
 | Transport policy, routes, handoff, connections between users (§5) | Direction |
 | Assets, avatars, themes and ratings (§7.1 to §7.3) | Direction; rating rules drafted in the hub spec |
@@ -170,12 +170,9 @@ chat, one from a browser and one from inside a BBS terminal.
 order from here is that of [One World at Every Level](world.md) §9: art
 and emblems on the map; places and a MUD view; building in text and on the
 map; the baker; a Doom-style view; then the 3D levels and VR. Voice is
-still wanted and has no place in that order yet. Whether 3D is Overte
-worlds or our own web views is open (world.md §10).
-
-**Any time:** the Overte experiments (run a domain, try the client, test
-the three untested assumptions, §11). They are cheap, and they decide
-whether stage 4 is practical as designed.
+still wanted and has no place in that order yet. 3D is our own
+web views, not Overte worlds (recorded 2026-12-28; §8), so the Overte
+experiments once listed here are dropped.
 
 **Parked:** written down so the design leaves room for them, but not
 planned until the stages above exist:
@@ -187,7 +184,6 @@ planned until the stages above exist:
   (the resource node spec, and world.md §5), and no dates;
 - objects with their own backends and rules, style sheets and
   restyling, trust groups, shared media, and contributor awards (§8.8);
-- a browser and WebXR client for Overte worlds;
 - paid, ID and age verification (so adult spaces wait too; adult leaves
   can still be listed, by rating);
 - a hub-run PDS for leaf and user accounts;
@@ -654,7 +650,13 @@ rating, and its lower levels of detail (§8.3) can serve as the fallback.
     fits the ephemeral model better than [Matrix](https://matrix.org),
     which keeps history and copies it between servers. Matrix's design
     is still a reference for direct messages and federation.
-- 3D and VR: Overte, chosen 2026-11-08 (hub spec §5.3). Its domain
+- 3D and VR: **our own engine** (recorded 2026-12-28): the hub's live
+  model, drawn by three.js in browsers and in a desktop client, with VR to
+  come by WebXR in the same views. A native client would speak the hub's
+  protocol, as one view among others. Why, and what else there is, is in
+  the Overte evaluation, §8. Where this document speaks of Overte
+  elsewhere, read it as such a client, not planned.
+  Before that, Overte, chosen 2026-11-08 (hub spec §5.3). Its domain
   servers map onto leaves or the hub's default space, and its metaverse
   server onto the hub directory, so the work is linking its accounts and
   directory to AT identities rather than building an engine. A browser
@@ -1257,7 +1259,7 @@ and needs no research; the parts differ mainly in effort.
 |---|---|
 | Interface and backend objects | Yes, moderate: the backend protocol, how a backend proves who it is, rate limits. Works in the 2D map and ANSI view too |
 | Hub or leaf authority; "everyone checks" for turn-based games | Yes; chess rules in WebAssembly are small and deterministic |
-| Physics with ownership hand-off | Built into Overte; hard in our own web views. Physics doesn't compute identically on different machines, so it uses ownership, never "everyone checks" |
+| Physics with ownership hand-off | Built into Overte; hard in our own web views. Most engines don't compute identically on different machines, so it uses ownership, never "everyone checks" (Rapier has a build that does; the hub plan's H57 has the order) |
 | Fuel metering | Yes: Wasmtime has fuel built in; elsewhere (Node, browsers) by instrumenting code when it loads, or a worker that is stopped |
 | Consent prompts | Yes; ordinary interface work |
 | Live styles (tier 1) | Yes in web views (three.js shaders); harder in Overte, where styling everything in a zone probably needs client changes |
@@ -1537,7 +1539,7 @@ and nothing needs merging afterwards.
   authenticates; how authority is handed over; the style sheet format;
   licence metadata on assets; the trust group and acceptance record
   types; how the consent prompt works in each client.
-- Overte: whether its accounts server can be self-hosted, whether a
+- Overte (no longer planned, §8): whether its accounts server can be self-hosted, whether a
   relay can carry a home-based domain's traffic, and how far the old
   web SDK has drifted (Overte evaluation §4, §5); and whether its
   scripting can run WebAssembly, for portable object rules (§8.8). All

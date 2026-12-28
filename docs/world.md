@@ -88,7 +88,7 @@ budget and the distance, and the levels below are presets:
 | **Doom-style** | Any browser with WebGL | Simple 3D from the plan | Sprites facing the viewer |
 | **3D Light** | Phone browsers, standalone headsets | 3D, small budget | Models, sprites at a distance |
 | **3D Standard** | Desktop browsers | 3D, medium budget | Models |
-| **3D Full** | PC VR, Overte | 3D, large budget | Models, full avatars |
+| **3D Full** | PC VR, a desktop client | 3D, large budget | Models, full avatars |
 
 Budget classes are figures, not hardware names (vision §8.3): triangles,
 texture memory, draw calls, download size. VRChat's performance ranks are a
@@ -632,9 +632,8 @@ Most of the early work needs no 3D:
   a viewer's combine.
 - The asset record's fields, and how far at3d.app's types cover avatars.
 - The style sheet format (vision §11).
-- Whether Overte can draw this model (places, plans, the shared states)
-  through an adapter, or whether 3D views are our own (three.js and WebXR)
-  with Overte as one client among them.
+- ~~Whether Overte can draw this model, or whether 3D views are our own.~~
+  Settled (recorded 2026-12-28): our own, three.js now and WebXR for VR.
 - Whether PDSes accept ANSI files' media type as blobs.
 - ~~How a text caller's position is chosen, and how they move within a
   place.~~ Decided (2026-11-29): someone arriving stands by the exit they
